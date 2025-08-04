@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EthereumOS - Lore Explorer</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #0a0a0a;
+      color: #00ff99;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 10px;
+      z-index: 1000;
+    }
+    #logo {
+      height: 50px;
+      filter: drop-shadow(0 0 4px #00ff99);
+    }
+    .container {
+      margin-top: 80px;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img id="logo" src="logo.png" alt="EthereumOS Logo">
+  </header>
+  <div class="container">
+    <h1>🔍 ETHOS: Lore Explorer</h1>
+    <p>Input your access code to unlock a CLASSIFIED entry:</p>
+    <input type="text" id="codeInput" placeholder="Enter code..." style="padding: 8px; font-size: 16px;" />
+    <button onclick="checkCode()" style="padding: 8px; font-size: 16px;">Unlock</button>
+    <p id="output" style="margin-top: 20px;"></p>
+    <button onclick="shareSignal()" style="margin-top: 30px;">📡 Broadcast Signal</button>
+  </div>
+
+  <audio id="clickSound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+
+  <script>
+    const clickSound = document.getElementById("clickSound");
+
+    function checkCode() {
+      clickSound.play();
+      const code = document.getElementById("codeInput").value.trim().toLowerCase();
+      const output = document.getElementById("output");
+      if (code === "epoch2") {
+        output.textContent = "✅ Access Granted: Opening CLASSIFIED Entry...";
+      } else {
+        output.textContent = "❌ Invalid Code.";
+      }
+    }
+
+    function shareSignal() {
+      clickSound.play();
+      const text = encodeURIComponent("I just unlocked a classified entry in the ETHOS Lore Explorer. 🌌👁️ Check it out!");
+      const url = encodeURIComponent(window.location.href);
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+      window.open(tweetUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
